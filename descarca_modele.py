@@ -1,9 +1,12 @@
 """Descarcă modelele. Se rulează o singură dată, cu internet."""
 
 import argparse
+import sys
 
 
 def main():
+    for flux in (sys.stdout, sys.stderr):
+        flux.reconfigure(encoding="utf-8", errors="replace")
     argumente = argparse.ArgumentParser(description="Descarcă modelele de voce.")
     argumente.add_argument("--motor", choices=["zonos", "supertonic", "toate"], default="toate")
     argumente.add_argument(
@@ -14,7 +17,7 @@ def main():
     if optiuni.motor in ("zonos", "toate"):
         from huggingface_hub import snapshot_download
 
-        from cufar_tts.motoare import MODEL_ZONOS, VERSIUNE_ZONOS
+        from cufar_tts.motoare import CODOR_ZONOS, MODEL_ZONOS, VERSIUNE_ZONOS
 
         print("ZONOS3-Mini: circa 7 GB…", flush=True)
         snapshot_download(
@@ -23,10 +26,8 @@ def main():
             allow_patterns=["*.json", "*.jinja", "model.safetensors", "voices/*"],
             ignore_patterns=["gguf/*", "web/*", "lm/*", "autoencoder/*", "registries/*"],
         )
-        # codorul audio (ZAC-1) se descarcă împreună cu procesorul
-        from transformers import AutoProcessor
-
-        AutoProcessor.from_pretrained(MODEL_ZONOS, revision=VERSIUNE_ZONOS)
+        # codorul audio, pe care ZONOS îl încarcă la pornire
+        snapshot_download(CODOR_ZONOS, allow_patterns=["*.json", "model.safetensors"])
 
     if optiuni.motor in ("supertonic", "toate"):
         from supertonic import TTS

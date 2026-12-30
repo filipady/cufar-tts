@@ -5,11 +5,15 @@ import numpy as np
 import soundfile as sf
 
 
+class FragmentGol(RuntimeError):
+    """Motorul a întors un fragment fără sunet."""
+
+
 def finiseaza(sunet, rata, nivel_db=-20.0):
     """Taie liniștea de la capete și aduce toate fragmentele la același volum."""
     sunet = np.asarray(sunet, dtype=np.float32).reshape(-1)
     if sunet.size == 0 or np.max(np.abs(sunet)) < 1e-4:
-        raise RuntimeError("Motorul a produs un fragment fără sunet.")
+        raise FragmentGol("Motorul a produs un fragment fără sunet.")
     _, (inceput, sfarsit) = librosa.effects.trim(sunet, top_db=40)
     margine = int(0.05 * rata)
     sunet = sunet[max(0, inceput - margine) : sfarsit + margine].copy()

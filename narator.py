@@ -17,7 +17,7 @@ import numpy as np
 
 from cufar_tts.motoare import MOTOARE, VOCI_SUPERTONIC, VOCI_ZONOS
 from cufar_tts.scenariu import citeste_scenariu
-from cufar_tts.sunet import citeste_wav, finiseaza, liniste, salveaza
+from cufar_tts.sunet import FragmentGol, citeste_wav, finiseaza, liniste, salveaza
 from cufar_tts.verificare import Verificator, normalizeaza
 
 EROARE_ACCEPTATA = 0.02
@@ -51,15 +51,20 @@ def rosteste(motor, verificator, text, samanta, incercari):
     """Generează un fragment; cu verificare, păstrează cea mai corectă încercare."""
     rostit = normalizeaza(text)
     cel_mai_bun = None
-    for incercare in range(incercari if verificator else 1):
-        sunet = finiseaza(motor.sintetizeaza(rostit, samanta + 1000 * incercare), motor.rata)
+    for incercare in range(max(incercari, 3)):
+        try:
+            sunet = finiseaza(motor.sintetizeaza(rostit, samanta + 1000 * incercare), motor.rata)
+        except FragmentGol:
+            continue  # generare ratată: încearcă altă sămânță
         if not verificator:
             return sunet, None, ""
         eroare, auzit = verificator.eroare(sunet, motor.rata, rostit)
         if cel_mai_bun is None or eroare < cel_mai_bun[1]:
             cel_mai_bun = (sunet, eroare, auzit)
-        if eroare <= EROARE_ACCEPTATA:
+        if eroare <= EROARE_ACCEPTATA or incercare + 1 >= incercari:
             break
+    if cel_mai_bun is None:
+        raise FragmentGol(f"Motorul nu a produs sunet pentru: {text}")
     return cel_mai_bun
 
 

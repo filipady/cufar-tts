@@ -23,7 +23,7 @@ Vocile incluse la ZONOS nu sunt înregistrate în română. Pentru cel mai bun a
 
 1. Instalează [Python 3.12](https://www.python.org/downloads/) și bifează „Add python.exe to PATH”.
 2. Descarcă proiectul (Code → Download ZIP) și dezarhivează-l într-un folder cu nume scurt, de exemplu `C:\cufar-tts`.
-3. Dublu clic pe `instaleaza.bat`. Descarcă bibliotecile și modelele (circa 9 GB).
+3. Dublu clic pe `instaleaza.bat`. Descarcă bibliotecile și modelele (circa 9 GB). Dacă se întrerupe rețeaua, reia singur descărcarea; poți rula scriptul din nou oricând.
 
 La fiecare folosire, deschide un terminal în folderul proiectului și activează mediul:
 
@@ -35,7 +35,7 @@ La fiecare folosire, deschide un terminal în folderul proiectului și activeaz�
 
 ```bash
 sudo apt install python3-venv
-./instaleaza.sh
+bash instaleaza.sh
 source .venv/bin/activate
 ```
 

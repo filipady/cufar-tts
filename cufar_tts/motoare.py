@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 MODEL_ZONOS = "Zyphra/ZONOS3-Mini"
+CODOR_ZONOS = "Zyphra/ZAC-1"
 VERSIUNE_ZONOS = "8843977b1f3340c2bd8d7082692809ad5189e33c"
 
 VOCI_ZONOS = [
