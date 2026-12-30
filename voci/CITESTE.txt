@@ -1,0 +1,9 @@
+Pune aici inregistrarea vocii tale (de exemplu voci/povestitor.wav), apoi ruleaza:
+
+    python narator.py exemple/scenariu.txt --voce voci/povestitor.wav
+
+- 20-40 de secunde, WAV, FLAC sau MP3, un singur vorbitor, fara muzica si fara ecou
+- citeste in romana, cu tonul de povestitor pe care il vrei: vocea clonata copiaza si felul de a vorbi
+- foloseste doar vocea ta sau vocea cuiva care ti-a dat acordul scris
+
+Fisierele din acest folder nu ajung pe GitHub (vezi .gitignore).
