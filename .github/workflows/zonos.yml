@@ -2,6 +2,15 @@ name: Zonos test
 
 on:
   workflow_dispatch:
+    inputs:
+      scenariu:
+        description: 'Fisierul scenariu din repo'
+        required: true
+        default: 'test-scena.txt'
+      voce:
+        description: 'Vocea de referinta din repo'
+        required: true
+        default: 'voci/povestitor.wav'
 
 jobs:
   genereaza:
@@ -24,8 +33,8 @@ jobs:
         env:
           HF_HUB_DISABLE_XET: '1'
         run: python descarca_modele.py
-      - name: Genereaza mostra cu vocea clonata
-        run: python narator.py test-scena.txt --motor zonos --voce voci/povestitor.wav
+      - name: Genereaza cu vocea clonata
+        run: python narator.py "${{ inputs.scenariu }}" --motor zonos --voce "${{ inputs.voce }}"
       - name: Incarca rezultatul ca artefact
         uses: actions/upload-artifact@v4
         with:
